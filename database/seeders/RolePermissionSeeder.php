@@ -17,13 +17,7 @@ class RolePermissionSeeder extends Seeder
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        $permissions = [
-            'products.view_any',
-            'products.view',
-            'products.create',
-            'products.update',
-            'products.delete',
-        ];
+        $permissions = [];
 
         $createdPermissions = collect($permissions)
             ->map(fn (string $permission): Permission => Permission::findOrCreate($permission, 'web'));
@@ -34,11 +28,6 @@ class RolePermissionSeeder extends Seeder
 
         $superAdminRole->syncPermissions($createdPermissions);
         $adminRole->syncPermissions($createdPermissions);
-        $staffRole->syncPermissions(
-            Permission::query()
-                ->where('guard_name', 'web')
-                ->whereIn('name', ['products.view_any', 'products.view'])
-                ->get()
-        );
+        $staffRole->syncPermissions([]);
     }
 }
