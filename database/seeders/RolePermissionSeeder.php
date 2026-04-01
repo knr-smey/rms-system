@@ -2,8 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
@@ -42,25 +40,5 @@ class RolePermissionSeeder extends Seeder
                 ->whereIn('name', ['products.view_any', 'products.view'])
                 ->get()
         );
-
-        $superAdmin = User::updateOrCreate(
-            ['email' => env('SUPER_ADMIN_EMAIL', 'superadmin@gmail.com')],
-            [
-                'name' => env('SUPER_ADMIN_NAME', 'Super Admin'),
-                'password' => Hash::make(env('SUPER_ADMIN_PASSWORD', 'password')),
-            ]
-        );
-
-        $superAdmin->syncRoles(['super_admin']);
-
-        $admin = User::updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@example.com')],
-            [
-                'name' => env('ADMIN_NAME', 'System Admin'),
-                'password' => Hash::make(env('ADMIN_PASSWORD', 'password')),
-            ]
-        );
-
-        $admin->syncRoles(['admin']);
     }
 }
